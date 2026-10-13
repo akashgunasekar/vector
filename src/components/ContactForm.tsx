@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Send, CheckCircle2, Upload, AlertCircle, FileText } from "lucide-react";
 
 interface ContactFormProps {
@@ -14,6 +15,8 @@ export default function ContactForm({
   isModal = false,
   onSuccess,
 }: ContactFormProps) {
+  const router = useRouter();
+
   const [formData, setFormData] = useState({
     name: "",
     companyName: "",
@@ -24,6 +27,14 @@ export default function ContactForm({
     requirement: initialSubject || "Commercial Kitchen Equipment",
     message: "",
   });
+
+  const [prevSubject, setPrevSubject] = useState(initialSubject);
+  if (initialSubject !== prevSubject) {
+    setPrevSubject(initialSubject);
+    if (initialSubject) {
+      setFormData((prev) => ({ ...prev, requirement: initialSubject }));
+    }
+  }
 
   const [fileName, setFileName] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -60,9 +71,10 @@ export default function ContactForm({
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
+    const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
-      [e.target.name]: e.target.value,
+      [name === "company" ? "companyName" : name]: value,
     }));
   };
 
@@ -72,25 +84,60 @@ export default function ContactForm({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMessage("");
 
-    if (!formData.name || !formData.phone || !formData.email) {
+    if (!formData.name.trim() || !formData.phone.trim() || !formData.email.trim()) {
       setErrorMessage("Please fill in your name, contact phone, and email address.");
       return;
     }
 
     setIsSubmitting(true);
 
-    // Simulate submission to CRM / Email dispatch
-    setTimeout(() => {
+    try {
+      const fullMessage = [
+        formData.message.trim(),
+        formData.companyName.trim() ? `Company: ${formData.companyName.trim()}` : "",
+        formData.location.trim() ? `Location: ${formData.location.trim()}` : "",
+        `Project Type: ${formData.projectType}`,
+        `Requirement: ${formData.requirement}`,
+        fileName ? `Attachment: ${fileName}` : "",
+      ]
+        .filter(Boolean)
+        .join(" | ");
+
+      const payload = {
+        name: formData.name.trim(),
+        company: formData.companyName.trim(),
+        phone: formData.phone.trim(),
+        email: formData.email.trim(),
+        location: formData.location.trim(),
+        projectType: formData.projectType,
+        requirement: formData.requirement,
+        message: fullMessage,
+        attachment_note: fileName || undefined,
+        page_url: typeof window !== "undefined" ? window.location.href : "https://vectorfoodequipments.com",
+      };
+
+      await fetch("https://crm.vfegroups.com/api/leads", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-API-Key": "mx_d3a2a84089a5e5189230d144d7530d848a35575bd816f465",
+        },
+        body: JSON.stringify(payload),
+      });
+    } catch (err) {
+      console.error("[Maxwell CRM] Lead submission error:", err);
+    } finally {
       setIsSubmitting(false);
       setSubmitted(true);
       if (onSuccess) {
-        setTimeout(() => onSuccess(), 2500);
+        onSuccess();
       }
-    }, 900);
+      router.push("/thank-you");
+    }
   };
 
   if (submitted) {
@@ -142,11 +189,20 @@ export default function ContactForm({
 
   return (
     <form
+      data-maxwell-crm=""
+      data-success-url="/thank-you"
       onSubmit={handleSubmit}
       className={`bg-white rounded-2xl border border-slate-200 shadow-sm ${
         isModal ? "p-4 sm:p-6" : "p-6 sm:p-8 lg:p-10"
       }`}
     >
+      {/* Hidden inputs ensuring CRM embed FormData extraction */}
+      <input
+        type="hidden"
+        name="page_url"
+        value={typeof window !== "undefined" ? window.location.href : "https://vectorfoodequipments.com"}
+      />
+      {fileName && <input type="hidden" name="attachment_note" value={fileName} />}
       <div className="mb-6">
         <span className="text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 px-2.5 py-1 rounded-md border border-red-100">
           Commercial Project Enquiry
@@ -190,7 +246,7 @@ export default function ContactForm({
           </label>
           <input
             type="text"
-            name="companyName"
+            name="company"
             value={formData.companyName}
             onChange={handleInputChange}
             placeholder="e.g. Metro Grand Hospitality"

@@ -5,14 +5,12 @@ import Image from "next/image";
 import {
   ArrowRight,
   CheckCircle2,
-  DraftingCompass,
   Wrench,
   ShieldCheck,
   Building,
   Utensils,
   Layers,
   Flame,
-  FileSpreadsheet,
 } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import { SITE_CONFIG } from "@/data/company";

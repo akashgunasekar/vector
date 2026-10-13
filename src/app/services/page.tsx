@@ -1,18 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  ArrowRight,
-  CheckCircle2,
-  Clock,
-  Wrench,
-  ShieldCheck,
-  Calendar,
-  Layers,
-  FileSpreadsheet,
-  Flame,
-  DraftingCompass,
-} from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import { SERVICES, SERVICE_TIMELINE } from "@/data/services";
 

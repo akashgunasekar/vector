@@ -9,14 +9,15 @@ export default function QuoteModal() {
   const [productTitle, setProductTitle] = useState("");
 
   useEffect(() => {
-    const handleOpenModal = (e: CustomEvent<{ productName?: string }>) => {
-      setProductTitle(e.detail?.productName || "Commercial Kitchen Equipment");
+    const handleOpenModal = (e: Event) => {
+      const customEvent = e as CustomEvent<{ productName?: string }>;
+      setProductTitle(customEvent.detail?.productName || "Commercial Kitchen Equipment");
       setIsOpen(true);
     };
 
-    window.addEventListener("open-quote-modal" as any, handleOpenModal);
+    window.addEventListener("open-quote-modal", handleOpenModal);
     return () => {
-      window.removeEventListener("open-quote-modal" as any, handleOpenModal);
+      window.removeEventListener("open-quote-modal", handleOpenModal);
     };
   }, []);
 

@@ -1,10 +1,9 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
-import { ArrowRight, Filter, Search, Sparkles } from "lucide-react";
-import { CATEGORIES, Category } from "@/data/categories";
-import { PRODUCTS, Product } from "@/data/products";
+import { ArrowRight, Search } from "lucide-react";
+import { CATEGORIES } from "@/data/categories";
+import { PRODUCTS } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
 import { openQuoteModal } from "@/components/QuoteModal";
 
@@ -14,16 +13,25 @@ export default function ProductsClient() {
 
   useEffect(() => {
     // Check if URL has hash to select category
-    if (typeof window !== "undefined" && window.location.hash) {
-      const hashId = window.location.hash.replace("#", "");
-      if (CATEGORIES.some((c) => c.slug === hashId)) {
-        setSelectedCategory(hashId);
-        const element = document.getElementById(hashId);
-        if (element) {
-          element.scrollIntoView({ behavior: "smooth" });
+    const handleHash = () => {
+      if (typeof window !== "undefined" && window.location.hash) {
+        const hashId = window.location.hash.replace("#", "");
+        if (CATEGORIES.some((c) => c.slug === hashId)) {
+          setSelectedCategory(hashId);
+          const element = document.getElementById(hashId);
+          if (element) {
+            element.scrollIntoView({ behavior: "smooth" });
+          }
         }
       }
-    }
+    };
+
+    const timer = setTimeout(handleHash, 0);
+    window.addEventListener("hashchange", handleHash);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("hashchange", handleHash);
+    };
   }, []);
 
   const filteredProducts = PRODUCTS.filter((product) => {

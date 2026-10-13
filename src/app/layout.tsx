@@ -135,6 +135,12 @@ export default function RootLayout({
             }),
           }}
         />
+        {/* Maxwell CRM Connector */}
+        <script
+          src="https://crm.vfegroups.com/embed.js"
+          data-key="mx_d3a2a84089a5e5189230d144d7530d848a35575bd816f465"
+          defer
+        />
       </head>
       <body className="min-h-screen flex flex-col bg-white text-slate-900 antialiased selection:bg-red-500 selection:text-white">
         <Header />

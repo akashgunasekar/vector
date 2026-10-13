@@ -2,7 +2,6 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import ProductsClient from "./ProductsClient";
-import { SITE_CONFIG } from "@/data/company";
 
 export const metadata: Metadata = {
   title: "Commercial Kitchen Equipment Catalog",

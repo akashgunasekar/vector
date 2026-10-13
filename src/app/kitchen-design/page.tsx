@@ -17,7 +17,6 @@ import {
   Sliders,
   ShieldCheck,
   FileCheck2,
-  ArrowDown,
 } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import { KITCHEN_DESIGN_SECTIONS, DESIGN_PROCESS_STEPS } from "@/data/kitchenDesign";

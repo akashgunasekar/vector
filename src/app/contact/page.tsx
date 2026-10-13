@@ -1,15 +1,11 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
   Phone,
   Mail,
   MapPin,
   Clock,
   MessageSquare,
-  ShieldCheck,
-  CheckCircle2,
-  FileSpreadsheet,
 } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
 import { SITE_CONFIG } from "@/data/company";

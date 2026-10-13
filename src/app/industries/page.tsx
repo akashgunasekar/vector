@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, CheckCircle2, ChevronRight, AlertCircle, Sparkles } from "lucide-react";
-import SectionHeading from "@/components/SectionHeading";
 import { INDUSTRIES } from "@/data/industries";
 
 export const metadata: Metadata = {

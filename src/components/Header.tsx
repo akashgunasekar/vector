@@ -25,9 +25,11 @@ export default function Header({ onRequestQuote }: HeaderProps) {
   }, []);
 
   // Close mobile menu on route change
-  useEffect(() => {
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
     setMobileMenuOpen(false);
-  }, [pathname]);
+  }
 
   const handleQuoteClick = (e: React.MouseEvent) => {
     if (onRequestQuote) {
