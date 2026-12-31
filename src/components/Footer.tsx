@@ -199,7 +199,7 @@ export default function Footer() {
         <div className="mt-12 pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <span>
-              © {new Date().getFullYear()} Vector Food Equipments. All rights reserved.
+              © 2027 Vector Food Equipments. All rights reserved.
             </span>
             <span className="hidden sm:inline text-slate-300">•</span>
             <span className="text-slate-700 font-medium">

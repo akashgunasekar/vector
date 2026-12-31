@@ -1,3 +1,4 @@
+import Celebration from "@/components/Celebration";
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -83,6 +84,7 @@ export default function HomePage() {
     <div className="flex flex-col min-h-screen">
       {/* 1. HERO SECTION */}
       <section className="relative bg-gradient-to-b from-slate-50 via-white to-white border-b border-slate-200/80 overflow-hidden">
+        <Celebration />
         {/* Subtle architectural background grid */}
         <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />
         

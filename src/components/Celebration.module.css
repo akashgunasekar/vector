@@ -1,0 +1,167 @@
+.band {
+  pointer-events: none;
+  height: clamp(122px, 11vw, 172px);
+  background:
+    radial-gradient(ellipse at 50% 65%, #543928 0%, transparent 49%),
+    linear-gradient(110deg, #210f23, #0f172a 30% 70%, #300e20);
+  box-shadow: inset 0 -2px #d6a34a;
+  display: grid;
+  place-items: center;
+}
+.band canvas,
+.lights {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+.lights {
+  height: 32px;
+}
+.lights circle {
+  filter: drop-shadow(0 0 5px #ffb547);
+  animation: shine 1.8s ease-in-out infinite alternate;
+}
+.lights circle:nth-child(odd) {
+  animation-delay: -1.7s;
+}
+.band p {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  gap: 0.28em;
+  font:
+    normal clamp(28px, 4.2vw, 76px)/1.12 Georgia,
+    serif;
+  padding-top: 16px;
+  filter: drop-shadow(0 2px 3px #160c05);
+}
+.band span,
+.band strong {
+  background: linear-gradient(
+    #ffca58 5%,
+    #fff8cd 35%,
+    #ffdf81 51%,
+    #d99329 74%,
+    #fff1a9 91%
+  );
+  background-clip: text;
+  color: transparent;
+}
+.band strong {
+  font-size: 1.32em;
+}
+.band p:before,
+.band p:after {
+  content: "✦";
+  color: #fff4ac;
+  font-size: 0.54em;
+  align-self: center;
+  text-shadow: 0 0 14px orange;
+  animation: shine 2s infinite alternate;
+}
+.bouquet {
+  position: absolute;
+  top: 12px;
+  left: 1%;
+  width: clamp(58px, 11vw, 170px);
+  height: clamp(110px, 10vw, 158px);
+  z-index: 2;
+  animation: float 5s ease-in-out infinite alternate;
+}
+.bouquet + .bouquet {
+  left: auto;
+  right: 1%;
+  scale: -1 1;
+  animation-delay: -3s;
+}
+.bouquet i {
+  position: absolute;
+  width: 43%;
+  aspect-ratio: 0.8;
+  border-radius: 50% 50% 48% 48% / 44% 44% 56% 56%;
+  background:
+    radial-gradient(ellipse 14% 12% at 27% 22%, #fff, transparent),
+    radial-gradient(
+      ellipse at 35% 32%,
+      #ffffff59,
+      transparent 35%,
+      #0007 74%,
+      #fff9 94%
+    ),
+    linear-gradient(115deg, #ffe69b, #b87510 50%, #fff1a6);
+  box-shadow:
+    inset 1px 0 3px #fff9,
+    0 4px 8px #0004;
+  rotate: -16deg;
+}
+.bouquet i:nth-child(2) {
+  left: 52%;
+  top: 11%;
+  filter: hue-rotate(170deg);
+  rotate: 19deg;
+}
+.bouquet i:last-child {
+  left: 20%;
+  top: 27%;
+  filter: hue-rotate(-48deg) saturate(2);
+  rotate: -4deg;
+}
+.bouquet:before {
+  content: "";
+  position: absolute;
+  top: 31%;
+  width: 100%;
+  height: 85%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 110'%3E%3Cpath d='M28 0Q55 36 42 50C21 70 68 69 43 94M70 5C51 37 34 59 59 74S34 85 57 108M42 24Q53 53 43 76' fill='none' stroke='%23daa747' stroke-width='1.6'/%3E%3C/svg%3E")
+    center/100% 100% no-repeat;
+}
+@keyframes shine {
+  to {
+    opacity: 0.46;
+  }
+}
+@keyframes float {
+  to {
+    translate: 0 6px;
+  }
+}
+@media (max-width: 650px) {
+  .band p {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    font-size: 6.4vw;
+    line-height: 1.04;
+  }
+  .band p:before,
+  .band p:after {
+    position: absolute;
+    left: 0;
+    bottom: 12%;
+  }
+  .band p:after {
+    left: auto;
+    right: 0;
+  }
+  .bouquet {
+    top: 25px;
+    width: 16vw;
+    height: 90px;
+  }
+  .lights {
+    height: 23px;
+  }
+  .lights circle {
+    r: 5;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .band *,
+  .band p:before,
+  .band p:after {
+    animation: none;
+  }
+}
